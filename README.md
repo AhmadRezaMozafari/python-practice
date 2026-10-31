@@ -1,13 +1,15 @@
-<h1 align="center">Python Practice</h1>
+<h1 align="center">Python Practice & Store System</h1>
 
 <div dir='rtl'>
 
-تمرین های پایتون: حلقه ها،توابع،دیکشنری،شرطها،لیست،خطاها، sqlite3و تست با pytest
+یک پروژه جامع پایتون شامل تمرین‌ها، اتصال به دیتابیس SQLite، وب‌سرویس FastAPI و ربات تلگرام فروشگاهی.
 
 ## پیشنیازها
 
 - Python 3.10+
 - pytest
+- fastapi
+- python-telegram-bot
 
 ## نصب
 
