@@ -7,15 +7,14 @@ from telegram.request import HTTPXRequest
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import Application, CommandHandler, CallbackQueryHandler, ContextTypes
 
-# ایمپورت کردن توابع دیتابیس خودت
 from repository import get_all_products
 
-# توکنی که از BotFather گرفتی رو اینجا بذار:
-TOKEN = "9037439729:AAEp0IcgC73_viVcl_-CqQOWmMME1DkmIZE"
+
+TOKEN = ""
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.path.join(BASE_DIR, "store.db")
-# تابعی که وقتی کاربر /start میزنه اجرا میشه
+
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     keyboard = [
         [InlineKeyboardButton("🛒 مشاهده محصولات", callback_data='show_products')]
@@ -27,7 +26,6 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
         reply_markup=reply_markup
     )
 
-# تابعی که وقتی کاربر روی دکمه‌ها کلیک میکنه اجرا میشه
 async def button_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
     query = update.callback_query
     await query.answer()
@@ -85,7 +83,6 @@ async def button_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
         conn.close()
 
-# تابع اصلی برای اجرای ربات
 def main():
     print("turning on..")
     PROXY_URL = "http://127.0.0.1:10808"
